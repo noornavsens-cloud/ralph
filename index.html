@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Necklace Customizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .preview-img { transition: opacity 0.4s ease-in-out; }
+        .option-card:hover { border-color: #d1d5db; }
+        .option-card.active { border-color: #b45309; background-color: #fffbeb; }
+    </style>
+</head>
+<body class="bg-[#faf9f6] min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <div class="bg-white rounded-[2rem] shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col md:flex-row border border-gray-100">
+        
+        <!-- Preview Panel -->
+        <div class="w-full md:w-1/2 bg-[#f4f1ea] p-8 md:p-12 flex flex-col items-center justify-center relative">
+            <div class="relative w-full aspect-square max-w-[400px] flex items-center justify-center">
+                <img id="necklace-preview" src="bais_2.webp" alt="Necklace Preview" class="w-full h-auto object-contain preview-img drop-shadow-2xl">
+            </div>
+            <div class="mt-8 text-center">
+                <p class="text-sm uppercase tracking-widest text-gray-500 mb-2">Live Preview</p>
+                <h2 class="text-2xl font-serif text-gray-800" id="product-name">The Signature Chain</h2>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 bg-white">
+            <div class="mb-8">
+                <h1 class="text-4xl font-serif text-gray-900 mb-2">Customize Your Necklace</h1>
+                <p class="text-gray-500">Select your charms to create your unique piece.</p>
+            </div>
+            
+            <div class="space-y-4 mb-10">
+                <!-- Turtle -->
+                <label class="option-card flex items-center gap-4 p-4 border-2 border-gray-200 rounded-2xl cursor-pointer transition-all duration-300">
+                    <img src="3.webp" class="w-16 h-16 object-cover rounded-xl border border-gray-100">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Sea Turtle Charm</p>
+                        <p class="text-sm text-gray-500">+$15.00</p>
+                    </div>
+                    <input type="checkbox" id="chk-turtle" class="w-6 h-6 rounded-full accent-amber-800" onchange="updateNecklace()">
+                </label>
+                
+                <!-- Star -->
+                <label class="option-card flex items-center gap-4 p-4 border-2 border-gray-200 rounded-2xl cursor-pointer transition-all duration-300">
+                    <img src="1.webp" class="w-16 h-16 object-cover rounded-xl border border-gray-100">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Star Charm</p>
+                        <p class="text-sm text-gray-500">+$10.00</p>
+                    </div>
+                    <input type="checkbox" id="chk-star" class="w-6 h-6 rounded-full accent-amber-800" onchange="updateNecklace()">
+                </label>
+                
+                <!-- Sun -->
+                <label class="option-card flex items-center gap-4 p-4 border-2 border-gray-200 rounded-2xl cursor-pointer transition-all duration-300">
+                    <img src="2.webp" class="w-16 h-16 object-cover rounded-xl border border-gray-100">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Sun Charm</p>
+                        <p class="text-sm text-gray-500">+$12.00</p>
+                    </div>
+                    <input type="checkbox" id="chk-sun" class="w-6 h-6 rounded-full accent-amber-800" onchange="updateNecklace()">
+                </label>
+            </div>
+
+            <div class="border-t pt-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-lg font-medium text-gray-600">Total Price</span>
+                    <span class="text-3xl font-bold text-gray-900">$<span id="total-price">50</span></span>
+                </div>
+                <button class="w-full bg-gray-900 text-white py-4 rounded-xl font-semibold hover:bg-gray-800 transition-colors">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const basePrice = 50;
+        function updateNecklace() {
+            const isT = document.getElementById('chk-turtle').checked;
+            const isN = document.getElementById('chk-star').checked;
+            const isS = document.getElementById('chk-sun').checked;
+            
+            // Update UI Active States
+            document.getElementById('chk-turtle').parentElement.classList.toggle('active', isT);
+            document.getElementById('chk-star').parentElement.classList.toggle('active', isN);
+            document.getElementById('chk-sun').parentElement.classList.toggle('active', isS);
+
+            const img = document.getElementById('necklace-preview');
+            const priceEl = document.getElementById('total-price');
+
+            let newSrc = 'bais_2.webp';
+            let currentPrice = basePrice;
+
+            if (isT) currentPrice += 15;
+            if (isN) currentPrice += 10;
+            if (isS) currentPrice += 12;
+
+            if (isT && isS && isN) newSrc = 'STN.png';
+            else if (isT && isS) newSrc = 'ST.png';
+            else if (isT && isN) newSrc = 'NT.png';
+            else if (isS && isN) newSrc = 'SN.png';
+            else if (isT) newSrc = 'T.png';
+            else if (isN) newSrc = 'N.png';
+            else if (isS) newSrc = 'S.png';
+
+            img.style.opacity = 0;
+            setTimeout(() => {
+                img.src = newSrc;
+                priceEl.innerText = currentPrice;
+                img.style.opacity = 1;
+            }, 150);
+        }
+    </script>
+</body>
+</html>
